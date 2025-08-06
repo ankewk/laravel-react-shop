@@ -1,0 +1,42 @@
+{
+  "name": "laravel-react-shop",
+  "version": "1.0.0",
+  "description": "一个基于Laravel和React的现代化电商系统",
+  "scripts": {
+    "docker:start": "docker-compose up -d --build",
+    "docker:stop": "docker-compose down",
+    "docker:restart": "docker-compose restart",
+    "docker:logs": "docker-compose logs -f",
+    "docker:clean": "docker-compose down -v && docker system prune -f",
+    "local:start": "concurrently \"npm run backend:start\" \"npm run frontend:start\"",
+    "backend:start": "cd backend && php artisan serve",
+    "backend:install": "cd backend && composer install",
+    "backend:migrate": "cd backend && php artisan migrate",
+    "backend:seed": "cd backend && php artisan db:seed",
+    "backend:fresh": "cd backend && php artisan migrate:fresh --seed",
+    "frontend:start": "cd frontend && npm start",
+    "frontend:install": "cd frontend && npm install",
+    "frontend:build": "cd frontend && npm run build",
+    "install:all": "npm run backend:install && npm run frontend:install",
+    "test:backend": "cd backend && php artisan test",
+    "test:frontend": "cd frontend && npm test",
+    "test": "npm run test:backend && npm run test:frontend"
+  },
+  "keywords": [
+    "laravel",
+    "react",
+    "ecommerce",
+    "shop",
+    "typescript",
+    "docker"
+  ],
+  "author": "Development Team",
+  "license": "MIT",
+  "devDependencies": {
+    "concurrently": "^7.6.0"
+  },
+  "engines": {
+    "node": ">=16.0.0",
+    "npm": ">=8.0.0"
+  }
+}
